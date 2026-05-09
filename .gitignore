@@ -1,0 +1,18 @@
+# Python
+backend/.venv/
+backend/.pytest_cache/
+backend/**/__pycache__/
+backend/**/*.pyc
+backend/*.egg-info/
+
+# Node
+frontend/node_modules/
+frontend/.next/
+
+# OS
+.DS_Store
+
+# Local env files
+.env
+backend/.env
+frontend/.env

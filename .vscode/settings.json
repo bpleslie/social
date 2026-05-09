@@ -1,0 +1,11 @@
+{
+  "sqltools.connections": [
+    {
+      "name": "social-backend-local",
+      "driver": "SQLite",
+      "database": "${workspaceFolder}/backend/social.db",
+      "previewLimit": 100
+    }
+],
+"sqltools.useNodeRuntime": true
+}
