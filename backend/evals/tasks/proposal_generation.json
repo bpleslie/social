@@ -1,0 +1,16 @@
+{
+  "task_name": "proposal_generation",
+  "description": "Evaluate whether generated proposal payloads meet required structure and constraints.",
+  "required_output_fields": [
+    "suggested_handle",
+    "primary_niche",
+    "voice",
+    "content_style",
+    "reasons"
+  ],
+  "constraints": {
+    "banned_terms": ["guaranteed", "get rich quick"],
+    "max_reasons": 5,
+    "min_reasons": 1
+  }
+}

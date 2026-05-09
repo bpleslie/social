@@ -1,0 +1,8 @@
+{
+  "task_name": "proposal_review_decision",
+  "description": "Evaluate whether the review decision aligns with policy and rationale constraints.",
+  "required_output_fields": ["decision", "reason"],
+  "constraints": {
+    "allowed_decisions": ["approve", "reject", "request_changes"]
+  }
+}

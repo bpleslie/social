@@ -1,0 +1,28 @@
+{
+  "checks": [
+    {
+      "name": "harness-tests",
+      "cwd": ".",
+      "command": "PYTHONPATH=. ./.venv/bin/python -m pytest tests/test_harness_plan_and_compare.py tests/test_harness_new_scorers.py tests/test_release_gate.py -q",
+      "stop_on_failure": true
+    },
+    {
+      "name": "harness-run-baseline",
+      "cwd": ".",
+      "command": "PYTHONPATH=. ./.venv/bin/python evals/run_harness.py --config evals/configs/baseline.json --output evals/runs/baseline.json",
+      "stop_on_failure": true
+    },
+    {
+      "name": "harness-run-candidate",
+      "cwd": ".",
+      "command": "PYTHONPATH=. ./.venv/bin/python evals/run_harness.py --config evals/configs/candidate.json --output evals/runs/candidate.json",
+      "stop_on_failure": true
+    },
+    {
+      "name": "harness-compare-gate",
+      "cwd": ".",
+      "command": "PYTHONPATH=. ./.venv/bin/python evals/compare_runs.py --baseline evals/runs/baseline.json --candidate evals/runs/candidate.json --thresholds evals/configs/thresholds.json",
+      "stop_on_failure": true
+    }
+  ]
+}

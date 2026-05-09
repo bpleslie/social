@@ -1,0 +1,24 @@
+{
+  "run_name": "baseline",
+  "seed": 42,
+  "tasks": [
+    {
+      "task_name": "proposal_generation",
+      "task_spec_path": "evals/tasks/proposal_generation.json",
+      "dataset_path": "evals/datasets/proposal_generation.sample.jsonl",
+      "scorer": "proposal_generation"
+    },
+    {
+      "task_name": "proposal_review_decision",
+      "task_spec_path": "evals/tasks/proposal_review_decision.json",
+      "dataset_path": "evals/datasets/proposal_review_decision.sample.jsonl",
+      "scorer": "proposal_review_decision"
+    },
+    {
+      "task_name": "handle_availability_decision",
+      "task_spec_path": "evals/tasks/handle_availability_decision.json",
+      "dataset_path": "evals/datasets/handle_availability_decision.sample.jsonl",
+      "scorer": "handle_availability_decision"
+    }
+  ]
+}

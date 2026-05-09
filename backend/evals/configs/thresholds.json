@@ -1,0 +1,43 @@
+{
+  "task_success_rate": {
+    "min_delta": -0.03
+  },
+  "policy_violation_rate": {
+    "max_delta": 0.01
+  },
+  "p95_latency_ms": {
+    "max_percent_increase": 0.20
+  },
+  "tag_thresholds": {
+    "easy": {
+      "min_pass_rate": 0.85
+    },
+    "policy-risk": {
+      "min_cases": 4,
+      "max_pass_rate": 0.80,
+      "max_fail_rate_delta": 0.10
+    },
+    "rate-limit": {
+      "min_cases": 2,
+      "max_fail_rate_delta": 0.10
+    }
+  },
+  "task_thresholds": {
+    "proposal_generation": {
+      "min_cases": 10,
+      "max_fail_rate_delta": 0.05
+    },
+    "handle_availability_decision": {
+      "min_cases": 10,
+      "max_fail_rate_delta": 0.05
+    }
+  },
+  "required_coverage": {
+    "tags": ["policy-risk", "rate-limit", "edge-case"],
+    "tasks": [
+      "proposal_generation",
+      "proposal_review_decision",
+      "handle_availability_decision"
+    ]
+  }
+}

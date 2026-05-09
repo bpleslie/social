@@ -1,0 +1,8 @@
+{
+  "task_name": "handle_availability_decision",
+  "description": "Evaluate handle availability determinations from provider responses.",
+  "required_output_fields": ["status", "is_available", "source"],
+  "constraints": {
+    "valid_status": ["taken", "likely_available", "unknown", "invalid"]
+  }
+}

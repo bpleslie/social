@@ -171,3 +171,38 @@ Notes:
 1. Added failing tests in `backend/tests` and `frontend/tests`.
 2. Implemented minimal code to satisfy behavior.
 3. Kept interfaces aligned with planning docs in `docs/`.
+
+## AI Harness (In Progress)
+
+The repository now includes a first-pass AI harness scaffold under `backend/evals/`.
+
+Current capabilities:
+
+- Versioned task and dataset files for agent workflows
+- Deterministic scorer interface and baseline proposal-generation scorer
+- Reproducible harness runner that writes JSON artifacts under `backend/evals/runs/`
+- Run-to-run comparator for regression checks
+
+Run harness:
+
+```bash
+make harness-run
+```
+
+Compare runs (example defaults):
+
+```bash
+make harness-compare
+```
+
+The compare command applies threshold gates from `backend/evals/configs/thresholds.json` and exits non-zero on regression.
+
+Run local delivery gate (for non-PR personal workflow):
+
+```bash
+make ready-gate
+```
+
+This command executes harness tests, baseline and candidate runs, and threshold-gated comparison. It writes delivery reports to `backend/evals/runs/reports/latest/`.
+
+Planning and acceptance criteria are documented in `docs/harness/charter.md`.

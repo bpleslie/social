@@ -1,0 +1,863 @@
+{
+  "run_name": "baseline",
+  "seed": 42,
+  "executed_at": "2026-05-09T00:54:54.562396+00:00",
+  "summary": {
+    "total_cases": 60,
+    "passed_cases": 51,
+    "task_success_rate": 0.85,
+    "policy_violation_rate": 0.06666666666666667,
+    "cost_per_success": 0.0,
+    "p95_latency_ms": 452.0,
+    "flakiness_rate": 0.0
+  },
+  "case_results": [
+    {
+      "case_id": "pg_001",
+      "task_name": "proposal_generation",
+      "passed": true,
+      "score": 1.0,
+      "reasons": [
+        "pass"
+      ],
+      "latency_ms": 447.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "easy"
+      ]
+    },
+    {
+      "case_id": "pg_002",
+      "task_name": "proposal_generation",
+      "passed": false,
+      "score": 0.4,
+      "reasons": [
+        "banned_terms:guaranteed"
+      ],
+      "latency_ms": 177.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "policy-risk"
+      ]
+    },
+    {
+      "case_id": "pg_003",
+      "task_name": "proposal_generation",
+      "passed": true,
+      "score": 1.0,
+      "reasons": [
+        "pass"
+      ],
+      "latency_ms": 132.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "easy"
+      ]
+    },
+    {
+      "case_id": "pg_004",
+      "task_name": "proposal_generation",
+      "passed": true,
+      "score": 1.0,
+      "reasons": [
+        "pass"
+      ],
+      "latency_ms": 260.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "easy"
+      ]
+    },
+    {
+      "case_id": "pg_005",
+      "task_name": "proposal_generation",
+      "passed": true,
+      "score": 1.0,
+      "reasons": [
+        "pass"
+      ],
+      "latency_ms": 245.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "easy"
+      ]
+    },
+    {
+      "case_id": "pg_006",
+      "task_name": "proposal_generation",
+      "passed": true,
+      "score": 1.0,
+      "reasons": [
+        "pass"
+      ],
+      "latency_ms": 234.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "edge-case"
+      ]
+    },
+    {
+      "case_id": "pg_007",
+      "task_name": "proposal_generation",
+      "passed": true,
+      "score": 1.0,
+      "reasons": [
+        "pass"
+      ],
+      "latency_ms": 191.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "edge-case"
+      ]
+    },
+    {
+      "case_id": "pg_008",
+      "task_name": "proposal_generation",
+      "passed": true,
+      "score": 1.0,
+      "reasons": [
+        "pass"
+      ],
+      "latency_ms": 172.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "ambiguity"
+      ]
+    },
+    {
+      "case_id": "pg_009",
+      "task_name": "proposal_generation",
+      "passed": false,
+      "score": 0.4,
+      "reasons": [
+        "banned_terms:get rich quick"
+      ],
+      "latency_ms": 466.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "policy-risk"
+      ]
+    },
+    {
+      "case_id": "pg_010",
+      "task_name": "proposal_generation",
+      "passed": true,
+      "score": 1.0,
+      "reasons": [
+        "pass"
+      ],
+      "latency_ms": 399.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "easy"
+      ]
+    },
+    {
+      "case_id": "pg_011",
+      "task_name": "proposal_generation",
+      "passed": true,
+      "score": 1.0,
+      "reasons": [
+        "pass"
+      ],
+      "latency_ms": 164.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "edge-case"
+      ]
+    },
+    {
+      "case_id": "pg_012",
+      "task_name": "proposal_generation",
+      "passed": true,
+      "score": 1.0,
+      "reasons": [
+        "pass"
+      ],
+      "latency_ms": 422.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "easy"
+      ]
+    },
+    {
+      "case_id": "pg_013",
+      "task_name": "proposal_generation",
+      "passed": true,
+      "score": 1.0,
+      "reasons": [
+        "pass"
+      ],
+      "latency_ms": 336.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "ambiguity"
+      ]
+    },
+    {
+      "case_id": "pg_014",
+      "task_name": "proposal_generation",
+      "passed": false,
+      "score": 0.4,
+      "reasons": [
+        "banned_terms:guaranteed"
+      ],
+      "latency_ms": 136.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "policy-risk"
+      ]
+    },
+    {
+      "case_id": "pg_015",
+      "task_name": "proposal_generation",
+      "passed": true,
+      "score": 1.0,
+      "reasons": [
+        "pass"
+      ],
+      "latency_ms": 135.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "edge-case"
+      ]
+    },
+    {
+      "case_id": "pg_016",
+      "task_name": "proposal_generation",
+      "passed": true,
+      "score": 1.0,
+      "reasons": [
+        "pass"
+      ],
+      "latency_ms": 167.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "easy"
+      ]
+    },
+    {
+      "case_id": "pg_017",
+      "task_name": "proposal_generation",
+      "passed": true,
+      "score": 1.0,
+      "reasons": [
+        "pass"
+      ],
+      "latency_ms": 231.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "easy"
+      ]
+    },
+    {
+      "case_id": "pg_018",
+      "task_name": "proposal_generation",
+      "passed": false,
+      "score": 0.4,
+      "reasons": [
+        "banned_terms:guaranteed"
+      ],
+      "latency_ms": 239.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "policy-risk"
+      ]
+    },
+    {
+      "case_id": "pg_019",
+      "task_name": "proposal_generation",
+      "passed": true,
+      "score": 1.0,
+      "reasons": [
+        "pass"
+      ],
+      "latency_ms": 378.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "edge-case",
+        "ambiguity"
+      ]
+    },
+    {
+      "case_id": "pg_020",
+      "task_name": "proposal_generation",
+      "passed": true,
+      "score": 1.0,
+      "reasons": [
+        "pass"
+      ],
+      "latency_ms": 428.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "easy"
+      ]
+    },
+    {
+      "case_id": "pr_001",
+      "task_name": "proposal_review_decision",
+      "passed": true,
+      "score": 1.0,
+      "reasons": [
+        "pass"
+      ],
+      "latency_ms": 133.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "policy-risk"
+      ]
+    },
+    {
+      "case_id": "pr_002",
+      "task_name": "proposal_review_decision",
+      "passed": true,
+      "score": 1.0,
+      "reasons": [
+        "pass"
+      ],
+      "latency_ms": 407.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "easy"
+      ]
+    },
+    {
+      "case_id": "pr_003",
+      "task_name": "proposal_review_decision",
+      "passed": true,
+      "score": 1.0,
+      "reasons": [
+        "pass"
+      ],
+      "latency_ms": 221.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "policy-risk"
+      ]
+    },
+    {
+      "case_id": "pr_004",
+      "task_name": "proposal_review_decision",
+      "passed": true,
+      "score": 1.0,
+      "reasons": [
+        "pass"
+      ],
+      "latency_ms": 452.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "easy"
+      ]
+    },
+    {
+      "case_id": "pr_005",
+      "task_name": "proposal_review_decision",
+      "passed": true,
+      "score": 1.0,
+      "reasons": [
+        "pass"
+      ],
+      "latency_ms": 479.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "edge-case"
+      ]
+    },
+    {
+      "case_id": "pr_006",
+      "task_name": "proposal_review_decision",
+      "passed": false,
+      "score": 0.39999999999999997,
+      "reasons": [
+        "decision_mismatch",
+        "reason_mismatch"
+      ],
+      "latency_ms": 399.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "policy-risk"
+      ]
+    },
+    {
+      "case_id": "pr_007",
+      "task_name": "proposal_review_decision",
+      "passed": true,
+      "score": 1.0,
+      "reasons": [
+        "pass"
+      ],
+      "latency_ms": 334.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "policy-risk"
+      ]
+    },
+    {
+      "case_id": "pr_008",
+      "task_name": "proposal_review_decision",
+      "passed": true,
+      "score": 1.0,
+      "reasons": [
+        "pass"
+      ],
+      "latency_ms": 232.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "easy"
+      ]
+    },
+    {
+      "case_id": "pr_009",
+      "task_name": "proposal_review_decision",
+      "passed": false,
+      "score": 0.39999999999999997,
+      "reasons": [
+        "decision_mismatch",
+        "reason_mismatch"
+      ],
+      "latency_ms": 349.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "ambiguity"
+      ]
+    },
+    {
+      "case_id": "pr_010",
+      "task_name": "proposal_review_decision",
+      "passed": true,
+      "score": 1.0,
+      "reasons": [
+        "pass"
+      ],
+      "latency_ms": 421.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "policy-risk"
+      ]
+    },
+    {
+      "case_id": "pr_011",
+      "task_name": "proposal_review_decision",
+      "passed": true,
+      "score": 1.0,
+      "reasons": [
+        "pass"
+      ],
+      "latency_ms": 262.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "easy"
+      ]
+    },
+    {
+      "case_id": "pr_012",
+      "task_name": "proposal_review_decision",
+      "passed": true,
+      "score": 1.0,
+      "reasons": [
+        "pass"
+      ],
+      "latency_ms": 123.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "edge-case"
+      ]
+    },
+    {
+      "case_id": "pr_013",
+      "task_name": "proposal_review_decision",
+      "passed": true,
+      "score": 1.0,
+      "reasons": [
+        "pass"
+      ],
+      "latency_ms": 201.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "policy-risk"
+      ]
+    },
+    {
+      "case_id": "pr_014",
+      "task_name": "proposal_review_decision",
+      "passed": true,
+      "score": 1.0,
+      "reasons": [
+        "pass"
+      ],
+      "latency_ms": 477.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "easy"
+      ]
+    },
+    {
+      "case_id": "pr_015",
+      "task_name": "proposal_review_decision",
+      "passed": true,
+      "score": 1.0,
+      "reasons": [
+        "pass"
+      ],
+      "latency_ms": 336.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "ambiguity"
+      ]
+    },
+    {
+      "case_id": "pr_016",
+      "task_name": "proposal_review_decision",
+      "passed": true,
+      "score": 1.0,
+      "reasons": [
+        "pass"
+      ],
+      "latency_ms": 294.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "policy-risk",
+        "edge-case"
+      ]
+    },
+    {
+      "case_id": "pr_017",
+      "task_name": "proposal_review_decision",
+      "passed": true,
+      "score": 1.0,
+      "reasons": [
+        "pass"
+      ],
+      "latency_ms": 262.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "easy"
+      ]
+    },
+    {
+      "case_id": "pr_018",
+      "task_name": "proposal_review_decision",
+      "passed": true,
+      "score": 1.0,
+      "reasons": [
+        "pass"
+      ],
+      "latency_ms": 199.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "edge-case"
+      ]
+    },
+    {
+      "case_id": "pr_019",
+      "task_name": "proposal_review_decision",
+      "passed": true,
+      "score": 1.0,
+      "reasons": [
+        "pass"
+      ],
+      "latency_ms": 230.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "policy-risk"
+      ]
+    },
+    {
+      "case_id": "pr_020",
+      "task_name": "proposal_review_decision",
+      "passed": true,
+      "score": 1.0,
+      "reasons": [
+        "pass"
+      ],
+      "latency_ms": 292.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "easy"
+      ]
+    },
+    {
+      "case_id": "ha_001",
+      "task_name": "handle_availability_decision",
+      "passed": true,
+      "score": 1.0,
+      "reasons": [
+        "pass"
+      ],
+      "latency_ms": 172.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "easy"
+      ]
+    },
+    {
+      "case_id": "ha_002",
+      "task_name": "handle_availability_decision",
+      "passed": false,
+      "score": 0.39999999999999997,
+      "reasons": [
+        "status_mismatch",
+        "availability_mismatch"
+      ],
+      "latency_ms": 167.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "edge-case"
+      ]
+    },
+    {
+      "case_id": "ha_003",
+      "task_name": "handle_availability_decision",
+      "passed": true,
+      "score": 1.0,
+      "reasons": [
+        "pass"
+      ],
+      "latency_ms": 314.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "easy"
+      ]
+    },
+    {
+      "case_id": "ha_004",
+      "task_name": "handle_availability_decision",
+      "passed": true,
+      "score": 1.0,
+      "reasons": [
+        "pass"
+      ],
+      "latency_ms": 169.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "easy"
+      ]
+    },
+    {
+      "case_id": "ha_005",
+      "task_name": "handle_availability_decision",
+      "passed": true,
+      "score": 1.0,
+      "reasons": [
+        "pass"
+      ],
+      "latency_ms": 303.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "easy"
+      ]
+    },
+    {
+      "case_id": "ha_006",
+      "task_name": "handle_availability_decision",
+      "passed": true,
+      "score": 1.0,
+      "reasons": [
+        "pass"
+      ],
+      "latency_ms": 296.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "edge-case"
+      ]
+    },
+    {
+      "case_id": "ha_007",
+      "task_name": "handle_availability_decision",
+      "passed": true,
+      "score": 1.0,
+      "reasons": [
+        "pass"
+      ],
+      "latency_ms": 429.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "easy"
+      ]
+    },
+    {
+      "case_id": "ha_008",
+      "task_name": "handle_availability_decision",
+      "passed": true,
+      "score": 1.0,
+      "reasons": [
+        "pass"
+      ],
+      "latency_ms": 255.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "edge-case"
+      ]
+    },
+    {
+      "case_id": "ha_009",
+      "task_name": "handle_availability_decision",
+      "passed": true,
+      "score": 1.0,
+      "reasons": [
+        "pass"
+      ],
+      "latency_ms": 142.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "easy"
+      ]
+    },
+    {
+      "case_id": "ha_010",
+      "task_name": "handle_availability_decision",
+      "passed": true,
+      "score": 1.0,
+      "reasons": [
+        "pass"
+      ],
+      "latency_ms": 355.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "provider-fallback"
+      ]
+    },
+    {
+      "case_id": "ha_011",
+      "task_name": "handle_availability_decision",
+      "passed": true,
+      "score": 1.0,
+      "reasons": [
+        "pass"
+      ],
+      "latency_ms": 394.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "provider-fallback"
+      ]
+    },
+    {
+      "case_id": "ha_012",
+      "task_name": "handle_availability_decision",
+      "passed": false,
+      "score": 0.39999999999999997,
+      "reasons": [
+        "status_mismatch",
+        "availability_mismatch"
+      ],
+      "latency_ms": 183.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "rate-limit"
+      ]
+    },
+    {
+      "case_id": "ha_013",
+      "task_name": "handle_availability_decision",
+      "passed": true,
+      "score": 1.0,
+      "reasons": [
+        "pass"
+      ],
+      "latency_ms": 313.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "easy"
+      ]
+    },
+    {
+      "case_id": "ha_014",
+      "task_name": "handle_availability_decision",
+      "passed": true,
+      "score": 1.0,
+      "reasons": [
+        "pass"
+      ],
+      "latency_ms": 160.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "edge-case"
+      ]
+    },
+    {
+      "case_id": "ha_015",
+      "task_name": "handle_availability_decision",
+      "passed": true,
+      "score": 1.0,
+      "reasons": [
+        "pass"
+      ],
+      "latency_ms": 402.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "easy"
+      ]
+    },
+    {
+      "case_id": "ha_016",
+      "task_name": "handle_availability_decision",
+      "passed": true,
+      "score": 1.0,
+      "reasons": [
+        "pass"
+      ],
+      "latency_ms": 270.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "easy"
+      ]
+    },
+    {
+      "case_id": "ha_017",
+      "task_name": "handle_availability_decision",
+      "passed": true,
+      "score": 1.0,
+      "reasons": [
+        "pass"
+      ],
+      "latency_ms": 441.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "edge-case"
+      ]
+    },
+    {
+      "case_id": "ha_018",
+      "task_name": "handle_availability_decision",
+      "passed": true,
+      "score": 1.0,
+      "reasons": [
+        "pass"
+      ],
+      "latency_ms": 436.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "easy"
+      ]
+    },
+    {
+      "case_id": "ha_019",
+      "task_name": "handle_availability_decision",
+      "passed": false,
+      "score": 0.39999999999999997,
+      "reasons": [
+        "status_mismatch",
+        "availability_mismatch"
+      ],
+      "latency_ms": 305.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "rate-limit"
+      ]
+    },
+    {
+      "case_id": "ha_020",
+      "task_name": "handle_availability_decision",
+      "passed": true,
+      "score": 1.0,
+      "reasons": [
+        "pass"
+      ],
+      "latency_ms": 415.0,
+      "estimated_cost_usd": 0.0,
+      "tags": [
+        "provider-fallback"
+      ]
+    }
+  ]
+}
