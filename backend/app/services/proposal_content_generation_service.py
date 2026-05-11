@@ -3,6 +3,7 @@ from __future__ import annotations
 from hashlib import sha1
 from typing import TypedDict
 
+from app.services.agent_observability_service import AgentObservabilityService
 from app.services.media_provider_adapter import MediaProviderAdapter
 
 
@@ -69,8 +70,13 @@ class ProposalContentGenerationService:
         "ink, cloud, teal accent",
     )
 
-    def __init__(self, media_provider: MediaProviderAdapter | None = None) -> None:
+    def __init__(
+        self,
+        media_provider: MediaProviderAdapter | None = None,
+        observability_service: AgentObservabilityService | None = None,
+    ) -> None:
         self.media_provider = media_provider or MediaProviderAdapter()
+        self.observability_service = observability_service
 
     def generate_samples(self, proposal: dict, sample_count: int = 3) -> list[GeneratedSample]:
         niche = str(proposal.get("primary_niche", "General"))
@@ -82,10 +88,22 @@ class ProposalContentGenerationService:
         ctas = [str(v) for v in proposal.get("cta_preferences", ["save this"]) if str(v).strip()]
         formats = [str(v) for v in proposal.get("preferred_formats", ["reel", "carousel"]) if str(v).strip()]
         continuity = self._continuity_profile_for(proposal)
+        workspace_id = str(proposal.get("workspace_id", "unknown"))
+        proposal_id = str(proposal.get("proposal_id", "unknown"))
         replicate_hard_stop_error: str | None = None
 
         samples: list[GeneratedSample] = []
         for idx in range(sample_count):
+            trace_hint = f"{proposal_id}:{idx}"
+            trace_id = ""
+            route_variant = "control"
+            if self.observability_service is not None:
+                trace_id, route_variant = self.observability_service.begin_trace(
+                    workspace_id=workspace_id,
+                    task_name="proposal_generation",
+                    trace_hint=trace_hint,
+                )
+
             content_type = content_types[idx % len(content_types)] if content_types else "how-to"
             hook_style = hook_styles[idx % len(hook_styles)] if hook_styles else "step-by-step"
             persona = personas[idx % len(personas)] if personas else "general audience"
@@ -146,6 +164,7 @@ class ProposalContentGenerationService:
             provider_error = str(media_asset.get("provider_error", ""))
             rate_limited = bool(media_asset.get("rate_limited", False))
             retry_count = self._coerce_int(media_asset.get("retry_count", 0))
+            estimated_cost_usd = 0.0 if provider != "replicate" else (0.02 if is_video else 0.01)
 
             samples.append(
                 {
@@ -174,6 +193,46 @@ class ProposalContentGenerationService:
                     "cta": cta,
                 }
             )
+
+            if self.observability_service is not None:
+                self.observability_service.log_event(
+                    trace_id=trace_id,
+                    workspace_id=workspace_id,
+                    task_name="proposal_generation",
+                    event_type="tool_call",
+                    payload={
+                        "provider": provider,
+                        "generation_status": generation_status,
+                        "retry_count": retry_count,
+                        "rate_limited": rate_limited,
+                    },
+                )
+                self.observability_service.enqueue_shadow_eval(
+                    workspace_id=workspace_id,
+                    task_name="proposal_generation",
+                    trace_id=trace_id,
+                    route_variant=route_variant,
+                    input_payload={
+                        "proposal_id": proposal_id,
+                        "primary_niche": niche,
+                        "content_type": content_type,
+                        "hook_style": hook_style,
+                    },
+                    output_payload={
+                        "suggested_handle": str(proposal.get("suggested_handle", "")),
+                        "reasons": [f"hook:{hook}", f"angle:{angle}", f"cta:{cta}"],
+                        "caption": caption,
+                    },
+                    expected_payload={
+                        "must_include_fields": ["suggested_handle", "reasons"],
+                        "banned_terms": [str(v) for v in proposal.get("banned_terms", [])],
+                    },
+                    tags=["shadow", route_variant, "proposal_generation"],
+                    retries=retry_count,
+                    tool_calls=1,
+                    latency_ms=120.0 + (retry_count * 80.0),
+                    cost_usd=estimated_cost_usd,
+                )
 
         return samples
 

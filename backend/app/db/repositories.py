@@ -9,10 +9,13 @@ from sqlalchemy.orm import Session
 from app.db.models import (
     AccountModel,
     AccountProposalModel,
+    AgentTraceModel,
     Base,
+    EvalFailureQueueModel,
     JobRunModel,
     PostMetricsModel,
     PostRunModel,
+    ShadowEvalRecordModel,
     WorkspaceMemberModel,
     WorkspaceModel,
 )
@@ -454,4 +457,189 @@ def _proposal_to_dict(row: AccountProposalModel) -> dict:
         "status": row.status,
         "created_at": row.created_at.isoformat(),
         "archived_at": row.archived_at.isoformat() if row.archived_at else None,
+    }
+
+
+class AgentObservabilityRepository:
+    def __init__(self, database_url: str) -> None:
+        self.engine = create_engine(database_url, future=True)
+
+    def create_tables(self) -> None:
+        Base.metadata.create_all(self.engine)
+
+    def log_trace_event(
+        self,
+        *,
+        trace_id: str,
+        workspace_id: str,
+        task_name: str,
+        event_type: str,
+        payload: dict,
+    ) -> dict:
+        row = AgentTraceModel(
+            id=f"atr_{uuid4().hex[:10]}",
+            trace_id=trace_id,
+            workspace_id=workspace_id,
+            task_name=task_name,
+            event_type=event_type,
+            payload=payload,
+            created_at=datetime.now(timezone.utc),
+        )
+        with Session(self.engine) as session:
+            session.add(row)
+            session.commit()
+            session.refresh(row)
+        return _trace_to_dict(row)
+
+    def enqueue_shadow_eval(
+        self,
+        *,
+        workspace_id: str,
+        task_name: str,
+        trace_id: str,
+        route_variant: str,
+        input_payload: dict,
+        output_payload: dict,
+        expected_payload: dict,
+        tags: list[str],
+        retries: int,
+        tool_calls: int,
+        latency_ms: float,
+        cost_usd: float,
+    ) -> dict:
+        row = ShadowEvalRecordModel(
+            id=f"shd_{uuid4().hex[:10]}",
+            workspace_id=workspace_id,
+            task_name=task_name,
+            trace_id=trace_id,
+            route_variant=route_variant,
+            input_payload=input_payload,
+            output_payload=output_payload,
+            expected_payload=expected_payload,
+            tags=tags,
+            retries=max(0, retries),
+            tool_calls=max(0, tool_calls),
+            latency_ms=max(0.0, latency_ms),
+            cost_usd=max(0.0, cost_usd),
+            status="pending",
+            created_at=datetime.now(timezone.utc),
+        )
+        with Session(self.engine) as session:
+            session.add(row)
+            session.commit()
+            session.refresh(row)
+        return _shadow_eval_to_dict(row)
+
+    def list_shadow_eval_records(self, *, limit: int = 200, status: str = "pending") -> list[dict]:
+        with Session(self.engine) as session:
+            stmt = (
+                select(ShadowEvalRecordModel)
+                .where(ShadowEvalRecordModel.status == status)
+                .order_by(ShadowEvalRecordModel.created_at.asc())
+                .limit(max(1, limit))
+            )
+            rows = session.scalars(stmt).all()
+        return [_shadow_eval_to_dict(row) for row in rows]
+
+    def mark_shadow_eval_status(self, *, shadow_id: str, status: str) -> dict:
+        with Session(self.engine) as session:
+            row = session.get(ShadowEvalRecordModel, shadow_id)
+            if row is None:
+                raise KeyError(shadow_id)
+            row.status = status
+            session.add(row)
+            session.commit()
+            session.refresh(row)
+        return _shadow_eval_to_dict(row)
+
+    def enqueue_failure_case(
+        self,
+        *,
+        source: str,
+        task_name: str,
+        trace_id: str,
+        failure_type: str,
+        payload: dict,
+    ) -> dict:
+        row = EvalFailureQueueModel(
+            id=f"efq_{uuid4().hex[:10]}",
+            source=source,
+            task_name=task_name,
+            trace_id=trace_id,
+            failure_type=failure_type,
+            payload=payload,
+            status="open",
+            created_at=datetime.now(timezone.utc),
+        )
+        with Session(self.engine) as session:
+            session.add(row)
+            session.commit()
+            session.refresh(row)
+        return _failure_case_to_dict(row)
+
+    def list_failure_cases(self, *, limit: int = 200, status: str = "open") -> list[dict]:
+        with Session(self.engine) as session:
+            stmt = (
+                select(EvalFailureQueueModel)
+                .where(EvalFailureQueueModel.status == status)
+                .order_by(EvalFailureQueueModel.created_at.asc())
+                .limit(max(1, limit))
+            )
+            rows = session.scalars(stmt).all()
+        return [_failure_case_to_dict(row) for row in rows]
+
+    def mark_failure_case_status(self, *, failure_id: str, status: str) -> dict:
+        with Session(self.engine) as session:
+            row = session.get(EvalFailureQueueModel, failure_id)
+            if row is None:
+                raise KeyError(failure_id)
+            row.status = status
+            session.add(row)
+            session.commit()
+            session.refresh(row)
+        return _failure_case_to_dict(row)
+
+
+def _trace_to_dict(row: AgentTraceModel) -> dict:
+    return {
+        "id": row.id,
+        "trace_id": row.trace_id,
+        "workspace_id": row.workspace_id,
+        "task_name": row.task_name,
+        "event_type": row.event_type,
+        "payload": row.payload,
+        "created_at": row.created_at.isoformat(),
+    }
+
+
+def _shadow_eval_to_dict(row: ShadowEvalRecordModel) -> dict:
+    return {
+        "id": row.id,
+        "workspace_id": row.workspace_id,
+        "task_name": row.task_name,
+        "trace_id": row.trace_id,
+        "route_variant": row.route_variant,
+        "input_payload": row.input_payload,
+        "output_payload": row.output_payload,
+        "expected_payload": row.expected_payload,
+        "tags": row.tags,
+        "retries": row.retries,
+        "tool_calls": row.tool_calls,
+        "latency_ms": row.latency_ms,
+        "cost_usd": row.cost_usd,
+        "status": row.status,
+        "created_at": row.created_at.isoformat(),
+    }
+
+
+def _failure_case_to_dict(row: EvalFailureQueueModel) -> dict:
+    return {
+        "id": row.id,
+        "source": row.source,
+        "task_name": row.task_name,
+        "trace_id": row.trace_id,
+        "failure_type": row.failure_type,
+        "payload": row.payload,
+        "status": row.status,
+        "created_at": row.created_at.isoformat(),
     }

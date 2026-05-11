@@ -109,3 +109,48 @@ class AccountProposalModel(Base):
     status: Mapped[str] = mapped_column(String(20), default="proposed")  # proposed | approved | archived
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
     archived_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class AgentTraceModel(Base):
+    __tablename__ = "agent_traces"
+
+    id: Mapped[str] = mapped_column(String(40), primary_key=True)
+    trace_id: Mapped[str] = mapped_column(String(40), index=True)
+    workspace_id: Mapped[str] = mapped_column(String(40), index=True)
+    task_name: Mapped[str] = mapped_column(String(80), index=True)
+    event_type: Mapped[str] = mapped_column(String(40), index=True)
+    payload: Mapped[dict] = mapped_column(JSON)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
+
+
+class ShadowEvalRecordModel(Base):
+    __tablename__ = "shadow_eval_records"
+
+    id: Mapped[str] = mapped_column(String(40), primary_key=True)
+    workspace_id: Mapped[str] = mapped_column(String(40), index=True)
+    task_name: Mapped[str] = mapped_column(String(80), index=True)
+    trace_id: Mapped[str] = mapped_column(String(40), index=True)
+    route_variant: Mapped[str] = mapped_column(String(20), index=True)  # control | canary
+    input_payload: Mapped[dict] = mapped_column(JSON)
+    output_payload: Mapped[dict] = mapped_column(JSON)
+    expected_payload: Mapped[dict] = mapped_column(JSON)
+    tags: Mapped[list[str]] = mapped_column(JSON)
+    retries: Mapped[int] = mapped_column(Integer, default=0)
+    tool_calls: Mapped[int] = mapped_column(Integer, default=0)
+    latency_ms: Mapped[float] = mapped_column(Float, default=0.0)
+    cost_usd: Mapped[float] = mapped_column(Float, default=0.0)
+    status: Mapped[str] = mapped_column(String(20), default="pending")  # pending | scored | promoted
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
+
+
+class EvalFailureQueueModel(Base):
+    __tablename__ = "eval_failure_queue"
+
+    id: Mapped[str] = mapped_column(String(40), primary_key=True)
+    source: Mapped[str] = mapped_column(String(40), index=True)
+    task_name: Mapped[str] = mapped_column(String(80), index=True)
+    trace_id: Mapped[str] = mapped_column(String(40), index=True)
+    failure_type: Mapped[str] = mapped_column(String(80), index=True)
+    payload: Mapped[dict] = mapped_column(JSON)
+    status: Mapped[str] = mapped_column(String(20), default="open")  # open | promoted | dismissed
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))

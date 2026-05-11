@@ -4,7 +4,7 @@ from typing import Literal, cast
 
 from fastapi import APIRouter, HTTPException, Query
 
-from app.db.runtime import account_proposal_repo, job_repo, post_run_repo, workspace_repo
+from app.db.runtime import agent_observability_repo, account_proposal_repo, job_repo, post_run_repo, workspace_repo
 from app.models.account_store import account_store
 from app.models.draft_store import draft_store
 from app.models.store import store
@@ -56,6 +56,7 @@ from app.schemas.materialization import (
 )
 from app.schemas.media import MediaPredictionStatusResponse
 from app.services.account_proposal_service import AccountProposalService
+from app.services.agent_observability_service import AgentObservabilityService
 from app.services.instagram_handle_availability_service import InstagramHandleAvailabilityService
 from app.services.media_provider_adapter import MediaProviderAdapter
 from app.services.proposal_content_generation_service import ProposalContentGenerationService
@@ -75,7 +76,10 @@ scheduler_service_instance = SchedulerService()
 compliance_service_instance = ComplianceService()
 account_config_materializer = AccountConfigMaterializerService()
 account_proposal_service = AccountProposalService()
-proposal_content_generation_service = ProposalContentGenerationService()
+agent_observability_service = AgentObservabilityService(repo=agent_observability_repo)
+proposal_content_generation_service = ProposalContentGenerationService(
+    observability_service=agent_observability_service,
+)
 media_provider_adapter = MediaProviderAdapter()
 instagram_handle_availability_service = InstagramHandleAvailabilityService()
 
